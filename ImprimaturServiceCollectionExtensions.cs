@@ -14,6 +14,13 @@ public static class ImprimaturServiceCollectionExtensions
             new ImprimaturService(
                 sp.GetRequiredService<ImprimaturRepository>(),
                 sp.GetService<ITelemetrySink>()));
+
+        services.AddSingleton<ApiKeyRepository>();
+        services.AddSingleton<IApiKeyService>(sp =>
+            new ApiKeyService(
+                sp.GetRequiredService<ApiKeyRepository>(),
+                sp.GetService<ITelemetrySink>()));
+
         return services;
     }
 }
